@@ -14,39 +14,46 @@ struct ServiceGuideApp: App {
 }
 
 struct ContentView: View {
+    @StateObject private var viewModel = ServiceGuideViewModel()
+    @State private var selectedTab: Int = 0
     @State private var showCredits = false
-    @State private var showAbout = false
 
     var body: some View {
-        TabView {
-            PlaceholderTab(title: "Benefits", icon: "shield.fill") {
-                showCredits = true
-            } onAbout: {
-                showAbout = true
-            }
+        TabView(selection: $selectedTab) {
+            BenefitsView(
+                viewModel: viewModel,
+                onLaunchDaySimulator: { selectedTab = 1 },
+                onOpenCredits: { showCredits = true },
+                onOpenAbout: { viewModel.setAboutDialogVisible(true) }
+            )
             .tabItem { Label("Benefits", systemImage: "shield") }
+            .tag(0)
 
-            PlaceholderTab(title: "Day Sim", icon: "safari.fill") {
-                showCredits = true
-            } onAbout: {
-                showAbout = true
-            }
+            DaySimulatorView(
+                viewModel: viewModel,
+                onOpenCredits: { showCredits = true },
+                onOpenAbout: { viewModel.setAboutDialogVisible(true) }
+            )
             .tabItem { Label("Day Sim", systemImage: "safari") }
+            .tag(1)
 
-            PlaceholderTab(title: "Base Life", icon: "building.2.fill") {
-                showCredits = true
-            } onAbout: {
-                showAbout = true
-            }
+            BaseLifeView(
+                viewModel: viewModel,
+                onOpenCredits: { showCredits = true },
+                onOpenAbout: { viewModel.setAboutDialogVisible(true) }
+            )
             .tabItem { Label("Base Life", systemImage: "building.2") }
+            .tag(2)
 
-            PlaceholderTab(title: "After Service", icon: "graduationcap.fill") {
-                showCredits = true
-            } onAbout: {
-                showAbout = true
-            }
+            AfterServiceView(
+                viewModel: viewModel,
+                onOpenCredits: { showCredits = true },
+                onOpenAbout: { viewModel.setAboutDialogVisible(true) }
+            )
             .tabItem { Label("After Service", systemImage: "graduationcap") }
+            .tag(3)
         }
+        .tint(ArmyPalette.oliveLight)
         .sheet(isPresented: $showCredits) {
             NavigationStack {
                 CreditsView()
@@ -57,42 +64,10 @@ struct ContentView: View {
                     }
             }
         }
-        .alert("Service Guide — Army Edition", isPresented: $showAbout) {
+        .alert("Service Guide — Army Edition", isPresented: $viewModel.showAboutDialog) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Unofficial Army service guide. Tap Credits to view all verified source documents.")
-        }
-    }
-}
-
-struct PlaceholderTab: View {
-    let title: String
-    let icon: String
-    let onCredits: () -> Void
-    let onAbout: () -> Void
-
-    var body: some View {
-        NavigationStack {
-            VStack(spacing: 16) {
-                Image(systemName: icon)
-                    .font(.system(size: 44))
-                    .foregroundStyle(.tint)
-                Text(title)
-                    .font(.title2.bold())
-                Text("Content from Army-App will be wired in next.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-            .padding()
-            .navigationTitle("Service Guide")
-            .toolbar {
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button("Credits", action: onCredits)
-                    Button(action: onAbout) {
-                        Image(systemName: "info.circle")
-                    }
-                }
-            }
+            Text("Independent educational U.S. Army guide. Pay, BAH, and benefit estimates are illustrative only. Tap Credits to view all verified source documents.")
         }
     }
 }
@@ -138,6 +113,7 @@ struct CreditsView: View {
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent)
+                        .tint(ArmyPalette.olive)
                     }
                 }
                 .padding(.vertical, 6)
@@ -169,7 +145,7 @@ struct CreditsView: View {
                                         .font(.caption.bold())
                                         .padding(.horizontal, 8)
                                         .padding(.vertical, 3)
-                                        .background(.tint.opacity(0.15))
+                                        .background(ArmyPalette.gold.opacity(0.22))
                                         .clipShape(Capsule())
                                 }
                             }
