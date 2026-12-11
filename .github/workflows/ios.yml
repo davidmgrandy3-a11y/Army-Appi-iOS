@@ -12,6 +12,32 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Ensure AppIcon PNG exists
+        run: |
+          if [ ! -f Assets.xcassets/AppIcon.appiconset/AppIcon.png ]; then
+          swift - << 'EOF'
+          import Foundation
+          import CoreGraphics
+          import ImageIO
+          import UniformTypeIdentifiers
+
+          let size = 1024
+          let cs = CGColorSpaceCreateDeviceRGB()
+          let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0, space: cs, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+          ctx.setFillColor(red: 0.22, green: 0.30, blue: 0.16, alpha: 1.0)
+          ctx.fill(CGRect(x: 0, y: 0, width: size, height: size))
+          ctx.setFillColor(red: 0.80, green: 0.63, blue: 0.18, alpha: 1.0)
+          ctx.fillEllipse(in: CGRect(x: 212, y: 212, width: 600, height: 600))
+          ctx.setFillColor(red: 0.22, green: 0.30, blue: 0.16, alpha: 1.0)
+          ctx.fillEllipse(in: CGRect(x: 272, y: 272, width: 480, height: 480))
+          let img = ctx.makeImage()!
+          let url = URL(fileURLWithPath: "Assets.xcassets/AppIcon.appiconset/AppIcon.png")
+          let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil)!
+          CGImageDestinationAddImage(dest, img, nil)
+          CGImageDestinationFinalize(dest)
+          EOF
+          fi
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
