@@ -1,0 +1,64 @@
+workflows:
+  ios-testflight:
+    name: iOS TestFlight Release
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Cloud Build
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.davidmgrandy.serviceguide
+      xcode: latest
+    scripts:
+      - name: Prepare 1024x1024 opaque AppIcon.png
+        script: |
+          swift - << 'EOF'
+          import Foundation
+          import CoreGraphics
+          import ImageIO
+          import UniformTypeIdentifiers
+
+          let path = "Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+          let url = URL(fileURLWithPath: path)
+          let size = 1024
+          let cs = CGColorSpaceCreateDeviceRGB()
+          let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0, space: cs, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+          ctx.setFillColor(red: 0.22, green: 0.30, blue: 0.16, alpha: 1.0)
+          ctx.fill(CGRect(x: 0, y: 0, width: size, height: size))
+
+          if let src = CGImageSourceCreateWithURL(url as CFURL, nil),
+             let existing = CGImageSourceCreateImageAtIndex(src, 0, nil) {
+            ctx.interpolationQuality = .high
+            ctx.draw(existing, in: CGRect(x: 0, y: 0, width: size, height: size))
+          } else {
+            ctx.setFillColor(red: 0.80, green: 0.63, blue: 0.18, alpha: 1.0)
+            ctx.fillEllipse(in: CGRect(x: 212, y: 212, width: 600, height: 600))
+            ctx.setFillColor(red: 0.22, green: 0.30, blue: 0.16, alpha: 1.0)
+            ctx.fillEllipse(in: CGRect(x: 272, y: 272, width: 480, height: 480))
+          }
+
+          let img = ctx.makeImage()!
+          let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil)!
+          CGImageDestinationAddImage(dest, img, nil)
+          CGImageDestinationFinalize(dest)
+          EOF
+      - name: Install XcodeGen and generate project
+        script: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Set up code signing settings on Xcode project
+        script: |
+          xcode-project use-profiles
+      - name: Build IPA for App Store / TestFlight
+        script: |
+          xcode-project build-ipa \
+            --project "$CM_BUILD_DIR/ArmyApp.xcodeproj" \
+            --scheme "ArmyApp"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
