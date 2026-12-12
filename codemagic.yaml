@@ -11,21 +11,46 @@ workflows:
         bundle_identifier: com.davidmgrandy.serviceguide
       xcode: latest
     scripts:
-      - name: Prepare 1024x1024 opaque AppIcon.png
+      - name: Prepare AppIcon asset catalog (all required sizes)
         script: |
           mkdir -p Assets.xcassets/AppIcon.appiconset
+          cat << 'EOF' > Assets.xcassets/Contents.json
+          {
+            "info" : {
+              "author" : "xcode",
+              "version" : 1
+            }
+          }
+          EOF
           brew install imagemagick
-          if [ -f Assets.xcassets/AppIcon.appiconset/AppIcon.png ]; then
-            magick Assets.xcassets/AppIcon.appiconset/AppIcon.png \
-              -background "#384D29" -alpha remove -alpha off \
-              -resize "1024x1024!" \
-              Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          SRC="Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+          if [ -f "$SRC" ]; then
+            magick "$SRC" -background "#384D29" -alpha remove -alpha off -resize "1024x1024!" "$SRC"
           else
             magick -size 1024x1024 xc:"#384D29" \
               -fill "#CCA02E" -draw "circle 512,512 512,212" \
               -fill "#384D29" -draw "circle 512,512 512,272" \
-              Assets.xcassets/AppIcon.appiconset/AppIcon.png
+              "$SRC"
           fi
+          magick "$SRC" -resize "120x120!" Assets.xcassets/AppIcon.appiconset/Icon-120.png
+          magick "$SRC" -resize "180x180!" Assets.xcassets/AppIcon.appiconset/Icon-180.png
+          magick "$SRC" -resize "152x152!" Assets.xcassets/AppIcon.appiconset/Icon-152.png
+          magick "$SRC" -resize "167x167!" Assets.xcassets/AppIcon.appiconset/Icon-167.png
+          cat << 'EOF' > Assets.xcassets/AppIcon.appiconset/Contents.json
+          {
+            "images" : [
+              { "filename" : "Icon-120.png", "idiom" : "iphone", "scale" : "2x", "size" : "60x60" },
+              { "filename" : "Icon-180.png", "idiom" : "iphone", "scale" : "3x", "size" : "60x60" },
+              { "filename" : "Icon-152.png", "idiom" : "ipad", "scale" : "2x", "size" : "76x76" },
+              { "filename" : "Icon-167.png", "idiom" : "ipad", "scale" : "2x", "size" : "83.5x83.5" },
+              { "filename" : "AppIcon.png", "idiom" : "ios-marketing", "scale" : "1x", "size" : "1024x1024" }
+            ],
+            "info" : {
+              "author" : "xcode",
+              "version" : 1
+            }
+          }
+          EOF
       - name: Install XcodeGen and generate project
         script: |
           brew install xcodegen
