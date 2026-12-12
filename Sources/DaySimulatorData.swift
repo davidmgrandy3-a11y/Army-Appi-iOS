@@ -10,23 +10,23 @@ enum DaySimulatorData {
             timeRangeLabel: "06:00 – 06:30 HRS",
             title: "Reveille & First Formation",
             location: "Company Footprint · Barracks Courtyard",
-            sceneNarrative: "Dawn mist hangs over the company quad as Soldiers step out of the barracks in crisp black-and-gold Army Physical Fitness Uniforms (APFU). Ten minutes early—the unspoken Army standard—your squad lines up by height. Your Squad Leader takes accountability, checks everyone's readiness, and shares the day's training schedule before the bugle sounds.",
+            sceneNarrative: "Soldiers step out of the barracks in their black-and-gold Army Physical Fitness Uniforms (APFU). Ten minutes prior is the standard, so your squad lines up early. Your Squad Leader takes accountability, checks for any appointments or issues, and puts out the plan for the day before Reveille plays.",
             mosFlavorByTrack: [
-                .infantry: "Your Infantry platoon checks hydration packs and confirms afternoon battle-drill gear prep before stepping off.",
-                .medic: "Your Medical platoon coordinates who has morning Troop Medical Clinic duty and who is covering unit range support.",
-                .cyber: "Your Cyber team confirms morning shift handoffs and upcoming certification study blocks before moving to the track."
+                .infantry: "Your Infantry platoon checks hydration packs and confirms afternoon gear layout before stepping off.",
+                .medic: "Your Medical platoon confirms who is working the Troop Medical Clinic this morning and who is covering range support.",
+                .cyber: "Your Cyber team checks morning shift handoffs and upcoming certification study blocks before heading to the track."
             ],
             iconType: .formation,
             infoPopups: [
                 ActivityInfoPopup(
                     id: "pop_accountability",
                     triggerLabel: "Why First Formation?",
-                    title: "Accountability & Unit Cohesion",
-                    categoryTag: "UNIT CULTURE",
+                    title: "Accountability & Daily Plan",
+                    categoryTag: "UNIT ROUTINE",
                     keyStat: "100% Daily Check-In",
-                    militaryPurpose: "First Formation ensures every single Soldier is physically safe, accounted for, and informed of the day's mission, weather advisories, and schedule updates in under 10 minutes.",
-                    personalBenefit: "Builds rock-solid punctuality, team reliability, and a daily safety net—if a Soldier is sick, injured, or going through a personal crisis, leaders notice immediately and connect them with help.",
-                    insiderTip: "Showing up 15 minutes prior to the 15 minutes prior is a running Army joke—being 10 minutes early keeps stress low and earns instant NCO respect."
+                    militaryPurpose: "First Formation lets leaders verify every Soldier is present, safe, and briefed on weather advisories and schedule changes in under 10 minutes.",
+                    personalBenefit: "Builds reliable habits and ensures nobody slips through the cracks if they are sick, injured, or dealing with an emergency.",
+                    insiderTip: "Being 10 minutes early keeps mornings low-stress and avoids getting on your NCO's bad side."
                 ),
                 ActivityInfoPopup(
                     id: "pop_barracks_commute",
@@ -34,17 +34,17 @@ enum DaySimulatorData {
                     title: "5-Minute Walk to Work",
                     categoryTag: "BASE LIFE",
                     keyStat: "$0 Commute Cost",
-                    militaryPurpose: "Housing single junior Soldiers near their unit footprint enables rapid readiness and minimizes morning fatigue.",
-                    personalBenefit: "Zero rent, zero utility bills, and a 3-minute walk from your barracks room to morning formation—saving hundreds per month compared to civilian commuting.",
-                    insiderTip: "Lay out both your PT uniform and your OCP duty uniform the night before so mornings feel effortless."
+                    militaryPurpose: "Keeping single junior Soldiers close to their unit footprint makes morning accountability and rapid call-ups simple.",
+                    personalBenefit: "No rent, no utility bills, and a 3-minute walk from your barracks room to formation, saving hundreds a month on gas and car wear.",
+                    insiderTip: "Set out your PT clothes and OCP uniform the night before so 05:30 wake-ups take half the effort."
                 )
             ],
             choices: [
                 DayChoice(
                     id: "c1_check_buddy",
                     title: "Check in on a brand-new Private in your squad",
-                    subtitle: "Help a freshly arrived Soldier square away their reflective belt and learn the morning routine.",
-                    outcomeNarrative: "You spot a new E-2 looking unsure about squad alignment and walk them through the formation order. Your Team Leader notices your quiet initiative—setting a strong tone for the day.",
+                    subtitle: "Help a new arrival square away their PT belt and learn where to stand.",
+                    outcomeNarrative: "You spot a new E-2 looking lost and show them the squad lineup. Your Team Leader notices you stepping up to help the new guy settle in.",
                     fitnessDelta: 2,
                     camaraderieDelta: 14,
                     careerDelta: 8,
@@ -52,9 +52,9 @@ enum DaySimulatorData {
                 ),
                 DayChoice(
                     id: "c1_prep_ahead",
-                    title: "Review the daily training schedule & hydration plan",
-                    subtitle: "Spend the spare 10 minutes mapping out your unit tasks and evening college coursework.",
-                    outcomeNarrative: "You jot down your motor pool checklist and confirm your evening Education Center window. Starting with a clear plan keeps your entire workday crisp and stress-free.",
+                    title: "Review the daily schedule and plan your evening",
+                    subtitle: "Use the spare 10 minutes to check motor pool tasks and evening class time.",
+                    outcomeNarrative: "You run through your motor pool checklist and confirm your Education Center window for later. Knowing the schedule keeps the whole day moving smoothly.",
                     fitnessDelta: 4,
                     camaraderieDelta: 4,
                     careerDelta: 12,
@@ -69,23 +69,23 @@ enum DaySimulatorData {
             timeRangeLabel: "06:30 – 07:30 HRS",
             title: "Physical Readiness Training (PRT)",
             location: "Battalion Athletic Field & Base Track",
-            sceneNarrative: "At 06:30 sharp, the entire installation comes alive with rhythmic cadences and stretching drills. Today is an integrated strength-and-endurance session led by your unit's Master Fitness Trainer and Holistic Health & Fitness (H2F) coaches. After dynamic warm-ups, squads split into ability groups for either a 4-mile formation run or an Army Combat Fitness Test (ACFT) circuit.",
+            sceneNarrative: "At 06:30, units across post start warm-up drills together. Today is a strength and conditioning session led by your unit's Master Fitness Trainer and H2F coaches. After prep drills, squads split into pace groups for a 4-mile run or rotate through an ACFT circuit.",
             mosFlavorByTrack: [
-                .infantry: "Your squad emphasizes weighted sled drags, trap-bar deadlifts, and hill sprints to prepare for upcoming road marches.",
-                .medic: "Your platoon mixes casualty-carry sprints with core endurance—simulating moving an injured teammate under load.",
-                .cyber: "Your team rotates through ACFT mobility circuits and pace-group interval runs to offset hours spent at mission consoles."
+                .infantry: "Your squad focuses on weighted sled drags, trap-bar deadlifts, and hill sprints ahead of next week's ruck march.",
+                .medic: "Your platoon mixes casualty-carry sprints with core work to practice moving patients under load.",
+                .cyber: "Your team runs ACFT mobility circuits and interval sprints to stay sharp away from mission desks."
             ],
             iconType: .fitness,
             infoPopups: [
                 ActivityInfoPopup(
                     id: "pop_why_pt",
                     triggerLabel: "Purpose of Morning PT",
-                    title: "Paid Daily Fitness & H2F Coaching",
+                    title: "Paid Weekday Fitness & H2F",
                     categoryTag: "PHYSICAL TRAINING",
                     keyStat: "5 Hrs/Wk Paid Fitness",
-                    militaryPurpose: "Organized morning PRT maintains combat-ready strength, cardiovascular stamina, and injury resilience across the entire unit while building mental grit together.",
-                    personalBenefit: "You literally get paid to work out every weekday morning with free access to Army strength coaches, physical therapists, and sports dietitians (H2F)—benefits that would cost $300+/month as a civilian.",
-                    insiderTip: "Ability-group runs match you with peers of similar speed so beginners build safely without burnout while fast runners stay challenged."
+                    militaryPurpose: "Morning PT maintains physical readiness across the battalion while building unit discipline together.",
+                    personalBenefit: "You get paid to work out every weekday morning with free access to Army strength coaches, physical therapists, and dietitians (H2F).",
+                    insiderTip: "Ability-group runs pair you with people at a similar pace so newer runners build up safely without getting burned out."
                 ),
                 ActivityInfoPopup(
                     id: "pop_acft",
@@ -93,17 +93,17 @@ enum DaySimulatorData {
                     title: "Army Combat Fitness Test (ACFT)",
                     categoryTag: "READINESS & PROMOTIONS",
                     keyStat: "6 Functional Events",
-                    militaryPurpose: "Measures total-body functional fitness across 6 events: 3-Rep Max Deadlift, Standing Power Throw, Hand-Release Push-Ups, Sprint-Drag-Carry, Plank, and 2-Mile Run.",
-                    personalBenefit: "High ACFT scores directly earn promotion points (advancing your rank and paycheck faster!) and cultivate lifelong athletic habits.",
-                    insiderTip: "Don't skip the cool-down recovery drill—Army physical therapists emphasize mobility work as the #1 factor in staying injury-free."
+                    militaryPurpose: "Tests full-body fitness across 6 events: 3-Rep Max Deadlift, Standing Power Throw, Hand-Release Push-Ups, Sprint-Drag-Carry, Plank, and 2-Mile Run.",
+                    personalBenefit: "Higher ACFT scores directly add promotion points, helping you advance in rank and pay faster.",
+                    insiderTip: "Do not rush the cool-down stretches afterward. Good mobility work prevents knee and back nagging injuries."
                 )
             ],
             choices: [
                 DayChoice(
                     id: "c2_lead_cadence",
-                    title: "Step up to call cadence for the 4-mile pace group",
-                    subtitle: "Push your cardio and keep squad morale soaring up the final hill.",
-                    outcomeNarrative: "Your voice carries cleanly across the misty track as your group locks into stride. Even the slowest runner crosses the finish line smiling—your lungs burn, and morale is electric.",
+                    title: "Call cadence for the 4-mile pace group",
+                    subtitle: "Keep the pace steady and help everyone finish the last hill together.",
+                    outcomeNarrative: "You call cadence through the final mile and keep the group together all the way back to the footprint. Tough workout, good energy across the squad.",
                     fitnessDelta: 15,
                     camaraderieDelta: 12,
                     careerDelta: 8,
@@ -111,9 +111,9 @@ enum DaySimulatorData {
                 ),
                 DayChoice(
                     id: "c2_h2f_technique",
-                    title: "Work with the H2F strength coach on ACFT form",
-                    subtitle: "Dial in your deadlift biomechanics, plank breathing, and injury-prevention mobility.",
-                    outcomeNarrative: "The unit's H2F coach corrects your hip hinge and adds 25 pounds to your safe deadlift pull. Smart training today sets you up for a top promotion-point score without joint strain.",
+                    title: "Work with the H2F coach on ACFT form",
+                    subtitle: "Dial in your deadlift setup, plank breathing, and recovery mobility.",
+                    outcomeNarrative: "The H2F coach tweaks your deadlift stance and adds 25 pounds to your working set safely. Good form sets up a stronger test score without joint strain.",
                     fitnessDelta: 14,
                     camaraderieDelta: 4,
                     careerDelta: 10,
@@ -128,11 +128,11 @@ enum DaySimulatorData {
             timeRangeLabel: "07:45 – 08:45 HRS",
             title: "Personal Hygiene & DFAC Chow Hall",
             location: "Warrior Restaurant (Dining Facility)",
-            sceneNarrative: "After a quick shower and changing into crisp Operational Camouflage Pattern (OCP) uniforms back at the barracks, you walk two blocks to the Warrior Restaurant—the modern Army Dining Facility (DFAC). Inside, you swipe your Common Access Card (CAC) and pass colorful 'Go for Green' nutrition labels: made-to-order omelets, oatmeal with berries, breakfast potatoes, fruit, and coffee.",
+            sceneNarrative: "After showering and changing into OCPs back at the barracks, you walk over to the Dining Facility (DFAC). You scan your CAC card at the register and grab breakfast from the line: omelets made to order, oatmeal, potatoes, fruit, and coffee, marked with 'Go for Green' nutrition tags.",
             mosFlavorByTrack: [
-                .infantry: "Soldiers load up on complex carbs and high-protein egg whites before heading down to the battalion motor pool.",
-                .medic: "You grab breakfast alongside clinic colleagues while trading notes on upcoming EMT recertification hours.",
-                .cyber: "You pick up a balanced breakfast plate and espresso before badge-checking into the secure operations building."
+                .infantry: "Guys load up on eggs, oats, and fruit before walking down to the battalion motor pool.",
+                .medic: "You grab breakfast with coworkers from the clinic and go over today's EMT recert hours.",
+                .cyber: "You grab a hot plate and coffee before badging into the operations building."
             ],
             iconType: .food,
             infoPopups: [
@@ -140,11 +140,11 @@ enum DaySimulatorData {
                     id: "pop_dfac_cost",
                     triggerLabel: "How Chow Hall & BAS Work",
                     title: "DFAC Meal Card vs. Tax-Free BAS",
-                    categoryTag: "CHOW HALL ROUTINE",
+                    categoryTag: "CHOW HALL",
                     keyStat: "~$466/mo Food Benefit",
-                    militaryPurpose: "Provides fast, nutritious, high-calorie fuel three times a day right next to living quarters so Soldiers stay nourished without wasting time grocery shopping or cooking between training.",
-                    personalBenefit: "Single barracks Soldiers eat 3 hot meals daily with $0 out-of-pocket grocery costs, while Soldiers living off-post receive ~$466/month tax-free BAS cash directly in their paycheck.",
-                    insiderTip: "Look for 'Go for Green' color-coded labels at every DFAC station: Green = Eat Often (lean fuel), Yellow = Eat Occasionally, Red = Eat Rarely."
+                    militaryPurpose: "Gives Soldiers fast, steady meals close to the barracks so nobody wastes duty time cooking or shopping between formations.",
+                    personalBenefit: "Single barracks Soldiers eat three hot meals a day at $0 out of pocket, while off-post Soldiers receive ~$466/month tax-free BAS in their paycheck.",
+                    insiderTip: "DFAC stations use 'Go for Green' color labels: Green for everyday performance fuel, Yellow for occasional, Red for limited."
                 ),
                 ActivityInfoPopup(
                     id: "pop_dfac_community",
@@ -152,17 +152,17 @@ enum DaySimulatorData {
                     title: "Shared Table, Shared Bond",
                     categoryTag: "DAILY LIFE",
                     keyStat: "3 Meals · Zero Prep",
-                    militaryPurpose: "Gives squads a structured recovery window between morning PT and the 09:00 workday to refuel, decompress, and check in socially.",
-                    personalBenefit: "Saves 10+ hours a week of meal prep and dishes while helping new Soldiers form genuine friendships outside formal duty.",
-                    insiderTip: "Remember to remove your patrol cap (headgear) upon entering the DFAC, and always say a quick thanks to the culinary specialists (92G) who arrived at 04:30 to cook!"
+                    militaryPurpose: "Gives squads a set window between morning PT and 09:00 work call to eat, shower, and catch up.",
+                    personalBenefit: "Saves hours of grocery runs and dishes every week and gives new Soldiers an easy place to sit and talk with teammates.",
+                    insiderTip: "Take off your patrol cap as soon as you step inside the DFAC, and treat the cooks (92G) well since they have been up since 04:30."
                 )
             ],
             choices: [
                 DayChoice(
                     id: "c3_green_fuel",
-                    title: "Build a 'Go for Green' performance breakfast",
-                    subtitle: "Spinach omelet, whole-grain oats, fruit, and water to sustain energy until lunch.",
-                    outcomeNarrative: "You fuel up cleanly without the mid-morning sugar crash. By 08:45 you feel sharp, recovered from PT, and ready to tackle technical unit tasks.",
+                    title: "Build a balanced 'Go for Green' breakfast",
+                    subtitle: "Spinach omelet, oatmeal, fruit, and water so you don't crash mid-morning.",
+                    outcomeNarrative: "You eat well without overloading on heavy fried food. By 08:45 you feel recovered from PT and ready for the morning.",
                     fitnessDelta: 10,
                     camaraderieDelta: 5,
                     careerDelta: 4,
@@ -170,9 +170,9 @@ enum DaySimulatorData {
                 ),
                 DayChoice(
                     id: "c3_squad_table",
-                    title: "Sit with your squad and swap stories over hot chow",
-                    subtitle: "Use the breakfast window to bond with teammates from five different states.",
-                    outcomeNarrative: "Laughter breaks out over comparing hometowns and weekend BOSS trip plans. Meals at the DFAC turn coworkers into the close-knit friends people remember for life.",
+                    title: "Sit with the squad and talk over breakfast",
+                    subtitle: "Catch up with teammates from around the country before work call.",
+                    outcomeNarrative: "Everyone trades stories and talks weekend plans over coffee. Those 30 minutes at the chow hall do a lot to turn coworkers into real friends.",
                     fitnessDelta: 4,
                     camaraderieDelta: 15,
                     careerDelta: 4,
@@ -187,11 +187,11 @@ enum DaySimulatorData {
             timeRangeLabel: "09:00 – 11:30 HRS",
             title: "Morning Unit Tasks & MOS Operations",
             location: "Motor Pool & Unit Operations Center",
-            sceneNarrative: "Work call begins at 09:00. Garrison days are all about keeping equipment, skills, and teams razor-sharp. Mondays often start with 'Motor Pool Monday'—conducting Preventive Maintenance Checks and Services (PMCS) on tactical vehicles and radio suites—before pivoting into specialized Military Occupational Specialty (MOS) training and hands-on technical workflows.",
+            sceneNarrative: "Work call starts at 09:00. Garrison weeks are spent keeping gear, vehicles, and job skills ready. Mondays usually start with Motor Pool Monday (PMCS checks on trucks and radios) before breaking off into MOS-specific training and daily duties.",
             mosFlavorByTrack: [
-                .infantry: "You inspect a Stryker infantry carrier using the technical manual, verify encrypted radio comms, and rehearse squad room-clearing footwork.",
-                .medic: "You inventory your aid bag's trauma supplies, inspect the field ambulance (FLA), and run IV-start & airway drills at the Battalion Aid Station.",
-                .cyber: "You rotate into the Operations Center to monitor live network telemetry, analyze simulated intrusion alerts, and document incident response playbooks."
+                .infantry: "You run PMCS checks on a Stryker carrier with the technical manual, test encrypted radios, and walk through squad drills.",
+                .medic: "You check trauma supplies in your aid bag, inspect the field ambulance (FLA), and run IV and airway practice at the aid station.",
+                .cyber: "You work in the Operations Center reviewing network alerts, practicing incident response steps, and updating team logs."
             ],
             iconType: .wrench,
             infoPopups: [
@@ -201,27 +201,27 @@ enum DaySimulatorData {
                     title: "Preventive Maintenance & Accountability",
                     categoryTag: "UNIT TASKS",
                     keyStat: "$1M+ Gear Stewardship",
-                    militaryPurpose: "PMCS ensures every vehicle, radio, medical kit, and workstation works flawlessly before a mission ever starts—catching small faults before they become critical failures.",
-                    personalBenefit: "Teaches meticulous systems thinking, technical manual fluency, and asset accountability—skills civilian logistics, engineering, and aviation employers actively pay top dollar for.",
-                    insiderTip: "Treat your technical manual (-10 TM) like gold: spotting and logging a tiny hydraulic leak early earns huge credit for preventing costly breakdowns."
+                    militaryPurpose: "PMCS catches worn parts, leaks, and bad comms early so vehicles and equipment work when they are actually needed.",
+                    personalBenefit: "Builds habits in troubleshooting, reading technical manuals, and tracking expensive equipment—skills civilian employers look for.",
+                    insiderTip: "Always keep the -10 Technical Manual open during checks. Catching and logging a small leak early saves major headaches later."
                 ),
                 ActivityInfoPopup(
                     id: "pop_mos_creds",
                     triggerLabel: "Civilian Skills & Army COOL",
-                    title: "Translating Daily Tasks to Credentials",
+                    title: "Turning Daily Work into Credentials",
                     categoryTag: "CAREER VALUE",
                     keyStat: "1,600+ Funded Certs",
-                    militaryPurpose: "Daily MOS operations build deep hands-on proficiency across more than 150 Army career fields—from healthcare and aviation to cyber and logistics.",
-                    personalBenefit: "Your daily work directly qualifies you for Army-funded civilian licenses and certifications (NREMT, CompTIA Security+, FAA A&P, PMP, CDL) through Army COOL.",
-                    insiderTip: "Keep a personal digital notebook of major projects, equipment dollar values, and team sizes you support—it makes your future civilian resume effortless."
+                    militaryPurpose: "Daily MOS duties build hands-on experience across more than 150 Army jobs, from mechanics and healthcare to IT and logistics.",
+                    personalBenefit: "Your Army experience lines up directly with civilian licenses funded by Army COOL (NREMT, Security+, FAA A&P, PMP, CDL).",
+                    insiderTip: "Keep a simple note on your phone listing big equipment you managed, dollar values, and team sizes. It makes resume writing much easier later."
                 )
             ],
             choices: [
                 DayChoice(
                     id: "c4_master_tech",
-                    title: "Volunteer to troubleshoot a tricky technical fault",
-                    subtitle: "Dig into the diagnostic manual alongside a senior Sergeant to solve the issue firsthand.",
-                    outcomeNarrative: "Working side-by-side with a seasoned NCO, you trace a faulty sensor harness and log the exact part number. You walk away with genuine technical confidence—and a note on your performance record.",
+                    title: "Help troubleshoot a stubborn fault",
+                    subtitle: "Work through the manual with a senior NCO to track down the problem.",
+                    outcomeNarrative: "You and your Sergeant trace a bad sensor wire and log the exact part number for repair. You pick up solid hands-on knowledge and good feedback.",
                     fitnessDelta: 2,
                     camaraderieDelta: 6,
                     careerDelta: 16,
@@ -229,9 +229,9 @@ enum DaySimulatorData {
                 ),
                 DayChoice(
                     id: "c4_team_efficiency",
-                    title: "Coordinate squad workflow to finish checks ahead of schedule",
-                    subtitle: "Organize tools, checklists, and station handoffs so the whole team wraps up cleanly.",
-                    outcomeNarrative: "By splitting checklists smartly instead of crowding one task, your squad completes 100% of inspections accurately and gets an extra 20-minute breather before lunch.",
+                    title: "Split up checklists so the squad finishes early",
+                    subtitle: "Organize tools and task handoffs so nobody is standing around waiting.",
+                    outcomeNarrative: "By dividing the inspection sheet instead of crowding one truck, the squad finishes every check accurately and gets a 20-minute breather before lunch.",
                     fitnessDelta: 2,
                     camaraderieDelta: 12,
                     careerDelta: 12,
@@ -246,23 +246,23 @@ enum DaySimulatorData {
             timeRangeLabel: "11:30 – 13:00 HRS",
             title: "Midday Chow & Personal Admin Window",
             location: "DFAC · PX Food Court · On-Post Services",
-            sceneNarrative: "At 11:30, the unit breaks for a full 90-minute lunch—a generous midday pause that lets Soldiers eat without rushing and handle personal errands right on post. Married Soldiers living in on-base housing often drive 5 minutes home to eat with family, while single Soldiers grab lunch at the DFAC or swing by the Education Center, barbershop, or clinic.",
+            sceneNarrative: "At 11:30, the unit breaks for a 90-minute lunch. Married Soldiers in base housing often head 5 minutes home to eat with family, while single Soldiers hit the DFAC or knock out quick errands at the Education Center, barbershop, or clinic.",
             mosFlavorByTrack: [
-                .infantry: "Your team washes motor pool grease off and heads to the DFAC hot line for grilled chicken, rice, and greens.",
-                .medic: "You step out of the clinic for lunch and use 20 minutes to check your continuing education portal.",
-                .cyber: "You step outside into fresh sunshine away from the monitors to recharge your eyes and grab lunch with teammates."
+                .infantry: "Your squad washes up after the motor pool and heads to the DFAC hot line for lunch.",
+                .medic: "You step away from the clinic for lunch and spend 20 minutes checking your continuing education credits.",
+                .cyber: "You step outside away from the monitors for fresh air and grab lunch with teammates."
             ],
             iconType: .store,
             infoPopups: [
                 ActivityInfoPopup(
                     id: "pop_midday_window",
                     triggerLabel: "Why a 90-Min Lunch?",
-                    title: "Midday Recovery & On-Post Convenience",
-                    categoryTag: "WORK-LIFE RHYTHM",
+                    title: "Midday Break & On-Post Errands",
+                    categoryTag: "DAILY RHYTHM",
                     keyStat: "90-Min Standard Break",
-                    militaryPurpose: "Because the Army day starts at 06:00, a longer midday break restores mental focus and gives Soldiers time for appointments, uniforms, and family check-ins.",
-                    personalBenefit: "Everything you need—bank, post office, tax-free PX, clinic, pharmacy, and Education Center—is within 5 minutes, eliminating stressful after-work errands.",
-                    insiderTip: "Use 15 minutes during lunch once a month to check your Leave and Earnings Statement (LES) on myPay to verify pay, TSP contributions, and leave balance."
+                    militaryPurpose: "Since the workday starts at 06:00, a longer lunch lets Soldiers rest, eat properly, and handle appointments without skipping duty.",
+                    personalBenefit: "The bank, post office, tax-free PX, pharmacy, and Education Center are all 5 minutes apart on post.",
+                    insiderTip: "Take 15 minutes during lunch once a month to check your LES on myPay so you catch any pay or leave errors right away."
                 ),
                 ActivityInfoPopup(
                     id: "pop_ed_center",
@@ -270,17 +270,17 @@ enum DaySimulatorData {
                     title: "Free College Counseling & CLEP Tests",
                     categoryTag: "EDUCATION BENEFIT",
                     keyStat: "$4,500/yr Free TA",
-                    militaryPurpose: "Supports intellectual readiness and leader development by helping Soldiers earn accredited degrees while serving.",
-                    personalBenefit: "You can take CLEP/DSST exams completely free on post to earn 3–6 college credits in a single afternoon—accelerating a debt-free degree.",
-                    insiderTip: "Ask an Education Center counselor to pull your Joint Services Transcript (JST) right away—your Basic Training and AIT already count for college credit!"
+                    militaryPurpose: "Helps Soldiers work toward degrees and technical certifications while serving on active duty.",
+                    personalBenefit: "CLEP and DSST tests are free at on-post Education Centers, letting you test out of general-ed college classes in a single afternoon.",
+                    insiderTip: "Ask an Education Center counselor to pull your Joint Services Transcript (JST) early. Basic Training and AIT already count for college credit."
                 )
             ],
             choices: [
                 DayChoice(
                     id: "c5_ed_center",
-                    title: "Eat at the DFAC, then visit the Education Center",
-                    subtitle: "Review your Joint Services Transcript and sign up for a free Tuition Assistance course.",
-                    outcomeNarrative: "The counselor shows you that your Army training already covers 18 college credits! You register for an evening online class at $0 out-of-pocket—without touching a single month of your GI Bill.",
+                    title: "Grab lunch, then stop by the Education Center",
+                    subtitle: "Check your Joint Services Transcript and sign up for a Tuition Assistance class.",
+                    outcomeNarrative: "The counselor shows you that your Army training already covers 18 college credits. You enroll in one evening online class at $0 out of pocket without touching your GI Bill.",
                     fitnessDelta: 2,
                     camaraderieDelta: 2,
                     careerDelta: 16,
@@ -288,9 +288,9 @@ enum DaySimulatorData {
                 ),
                 DayChoice(
                     id: "c5_recharge_rest",
-                    title: "Eat a relaxed meal & take a 25-minute power reset",
-                    subtitle: "Unwind with teammates or call family back home before afternoon operations.",
-                    outcomeNarrative: "A relaxed lunch and quick video call home recharge your mental battery. Taking care of your own well-being makes you a calmer, sharper teammate all afternoon.",
+                    title: "Eat a quiet lunch and take 25 minutes to reset",
+                    subtitle: "Call family back home and rest before the afternoon training block.",
+                    outcomeNarrative: "A slower lunch and a quick call home clear your head for the afternoon. Taking care of your own downtime prevents burnout.",
                     fitnessDelta: 4,
                     camaraderieDelta: 10,
                     careerDelta: 2,
@@ -305,41 +305,41 @@ enum DaySimulatorData {
             timeRangeLabel: "13:00 – 16:30 HRS",
             title: "Afternoon Training & NCO Mentorship",
             location: "Training Simulators & Squad Classrooms",
-            sceneNarrative: "Afternoons focus on sharpening your craft and preparing for promotion. Across base, units rotate through high-tech marksmanship simulators (EST), medical trauma lanes, or leadership classrooms. Midway through the afternoon, your Sergeant sits down with you for a monthly Developmental Counseling—reviewing your strengths, fitness goals, and timeline for promotion.",
+            sceneNarrative: "Afternoons are for MOS skills, simulator lanes, and career prep. Units rotate through marksmanship trainers (EST), trauma lanes, or classroom instruction. Mid-afternoon, your Sergeant pulls you aside for monthly counseling to go over performance, fitness goals, and promotion steps.",
             mosFlavorByTrack: [
-                .infantry: "Your squad runs interactive Engagement Skills Trainer (EST) marksmanship simulations and practices land navigation map plotting.",
-                .medic: "You practice hands-on Tactical Combat Casualty Care (TCCC) lanes on lifelike medical manikins with real-time vitals feedback.",
-                .cyber: "You complete a simulated capture-the-flag network defense scenario and brief your platoon leader on vulnerability mitigations."
+                .infantry: "Your squad runs EST marksmanship simulations and reviews land navigation map plotting.",
+                .medic: "You run Tactical Combat Casualty Care (TCCC) drills on medical manikins with real-time feedback.",
+                .cyber: "You work through a defensive network scenario and brief your team lead on findings."
             ],
             iconType: .leadership,
             infoPopups: [
                 ActivityInfoPopup(
                     id: "pop_nco_mentorship",
                     triggerLabel: "What is NCO Counseling?",
-                    title: "Structured Monthly Career Coaching",
-                    categoryTag: "LEADERSHIP GROWTH",
-                    keyStat: "1-on-1 Monthly Roadmap",
-                    militaryPurpose: "The Noncommissioned Officer (NCO) Corps is the backbone of the Army—monthly developmental counseling ensures every junior Soldier has clear feedback and an actionable path to leadership.",
-                    personalBenefit: "Unlike many entry-level civilian jobs where promotions feel opaque, the Army lays out transparent promotion milestones, leadership schools (BLC), and pay raises.",
-                    insiderTip: "Come to monthly counseling with 2–3 written goals (like a college class, specialty school, or ACFT target)—good NCOs love going to bat for motivated Soldiers."
+                    title: "Monthly One-on-One Feedback",
+                    categoryTag: "LEADERSHIP",
+                    keyStat: "Monthly Check-In",
+                    militaryPurpose: "Monthly developmental counseling gives junior Soldiers clear feedback and an actual plan toward promotion and schools.",
+                    personalBenefit: "You know exactly what points, schools (like BLC), and tasks you need for your next rank instead of guessing.",
+                    insiderTip: "Bring 2 or 3 written goals to counseling (like an ACFT target, a college class, or a badge school). Good NCOs go to bat for Soldiers who show initiative."
                 ),
                 ActivityInfoPopup(
                     id: "pop_tsp_wealth",
                     triggerLabel: "Pay & TSP Wealth Building",
-                    title: "5% Government Match While Learning",
-                    categoryTag: "RETIREMENT BENEFIT",
+                    title: "5% Government Match While Serving",
+                    categoryTag: "RETIREMENT",
                     keyStat: "Up to 5% TSP Match",
-                    militaryPurpose: "Financial readiness is part of Soldier readiness—reducing money stress improves focus and retention.",
-                    personalBenefit: "With housing, meals, and medical covered, Soldiers who put 10–15% into Roth TSP early often exit a single 4-year contract with $30,000–$60,000+ saved and zero student debt.",
-                    insiderTip: "Free accredited financial counselors at Army Community Service (ACS) will help you build a budget, compare TSP funds, or plan for a future VA Home Loan."
+                    militaryPurpose: "Financial stability reduces personal stress and keeps Soldiers focused on their job.",
+                    personalBenefit: "With rent, meals, and healthcare covered, Soldiers who put 10–15% into Roth TSP early often finish one contract with solid savings and no debt.",
+                    insiderTip: "Free financial counselors at Army Community Service (ACS) can walk you through TSP fund choices and budgets anytime."
                 )
             ],
             choices: [
                 DayChoice(
                     id: "c6_lead_brief",
-                    title: "Step up to teach a 15-minute skill block to peers",
-                    subtitle: "Demonstrate a core MOS procedure in front of the squad and sharpen public speaking.",
-                    outcomeNarrative: "Teaching forces you to truly know your craft. Your delivery is clear and practical—your Sergeant notes 'demonstrates immediate NCO leadership potential' on your monthly counseling.",
+                    title: "Volunteer to teach a 15-minute skill block to peers",
+                    subtitle: "Walk the squad through a core MOS task and practice speaking in front of a group.",
+                    outcomeNarrative: "Teaching forces you to know every step cold. Your Sergeant notes on your counseling form that you are ready for more leadership responsibility.",
                     fitnessDelta: 2,
                     camaraderieDelta: 10,
                     careerDelta: 16,
@@ -347,9 +347,9 @@ enum DaySimulatorData {
                 ),
                 DayChoice(
                     id: "c6_goal_map",
-                    title: "Build a 12-month Promotion & Certification plan",
-                    subtitle: "Map out Army COOL certs, promotion board prep, and TSP savings with your Sergeant.",
-                    outcomeNarrative: "You leave counseling with a crystal-clear checklist: target E-5 board in 10 months, earn an industry certification via Army COOL, and bump your Roth TSP contribution by 2%.",
+                    title: "Put together a 12-month promotion and cert plan",
+                    subtitle: "Map out Army COOL exams, board prep, and TSP savings with your Sergeant.",
+                    outcomeNarrative: "You walk out with a practical plan: aim for the E-5 board in 10 months, knock out a certification via Army COOL, and bump TSP up by 2%.",
                     fitnessDelta: 4,
                     camaraderieDelta: 6,
                     careerDelta: 14,
@@ -364,41 +364,41 @@ enum DaySimulatorData {
             timeRangeLabel: "17:00 – 21:30 HRS",
             title: "Retreat & Off-Duty Base Life",
             location: "Base Gym · MWR Rec · Barracks / Home",
-            sceneNarrative: "At 17:00, the bugle call for Retreat echoes across the installation as cars pause respectfully along the boulevards. After a quick close-out formation confirming tomorrow's schedule, you are released for the evening. The garrison transforms into a vibrant community: intramural basketball tips off at the free MWR gym, groups head out for dinner, and Soldiers study or relax in civilian clothes.",
+            sceneNarrative: "At 17:00, Retreat plays over the post speakers as cars pull over briefly along the roads. After a short close-out formation for tomorrow's hit times, the workday wraps up. Soldiers change into civilian clothes to hit the gym, grab dinner off post, study, or relax.",
             mosFlavorByTrack: [
-                .infantry: "Half your squad heads to the MWR sports complex for pickup basketball while others grab tacos downtown.",
-                .medic: "You change into civilian clothes and link up with friends for a relaxed evening walk and dinner.",
-                .cyber: "You log off completely from duty systems and enjoy a balanced evening of personal projects, fitness, and friends."
+                .infantry: "Half the squad heads to the MWR gym for pickup basketball while others grab food off post.",
+                .medic: "You change into civilian clothes and head out with friends for dinner.",
+                .cyber: "You log off for the day and spend the evening lifting, relaxing, and catching up on personal plans."
             ],
             iconType: .nightLife,
             infoPopups: [
                 ActivityInfoPopup(
                     id: "pop_off_duty",
                     triggerLabel: "Off-Duty Freedom & MWR",
-                    title: "Your Evenings & Weekends Are Yours",
+                    title: "Your Evenings & Weekends",
                     categoryTag: "BASE LIFESTYLE",
                     keyStat: "30 Days Paid Leave/Yr",
-                    militaryPurpose: "Rest, recreation, and personal fulfillment sustain long-term morale and prevent burnout between training cycles.",
-                    personalBenefit: "When not in the field or deployed, typical garrison evenings and weekends belong to you—with free gyms, BOSS adventure trips, discounted local tickets, and 30 paid vacation days every year.",
-                    insiderTip: "Check the base Outdoor Recreation center on Friday—you can rent kayaks, camping tents, or ski gear for the weekend for just a few dollars."
+                    militaryPurpose: "Down time between training cycles keeps morale steady and prevents burnout.",
+                    personalBenefit: "When not in the field or deployed, evenings and weekends are yours, with free base gyms, MWR trips, and 30 days of paid leave every year.",
+                    insiderTip: "Check post Outdoor Recreation on Fridays if you want cheap weekend rentals for kayaks, tents, or ski gear."
                 ),
                 ActivityInfoPopup(
                     id: "pop_life_after",
                     triggerLabel: "Preparing for Life After",
-                    title: "Building Your Post-Military Future Today",
+                    title: "Using Benefits While You Serve",
                     categoryTag: "AFTER SERVICE",
-                    keyStat: "Debt-Free Launchpad",
-                    militaryPurpose: "The Army invests in 'Soldiers for Life'—supporting education, financial health, and transition programs like DoD SkillBridge.",
-                    personalBenefit: "Every day on base stacks real assets for your future: leadership credentials, debt-free college credits, a 100% Post-9/11 GI Bill, and lifetime VA Home Loan eligibility.",
-                    insiderTip: "Whether you serve 1 contract (3–4 years) or a full 20-year career, starting your education and savings habits on Day 1 multiplies your options."
+                    keyStat: "Long-Term Options",
+                    militaryPurpose: "Supports education, certifications, and transition planning whether you stay for one contract or 20 years.",
+                    personalBenefit: "Using TA, building TSP savings, and protecting your GI Bill while you are in leaves you with strong options when you eventually separate.",
+                    insiderTip: "Starting good savings and college habits in your first year makes either staying in or getting out much easier."
                 )
             ],
             choices: [
                 DayChoice(
                     id: "c7_mwr_social",
-                    title: "Hit the MWR Recreation Center & dinner with battle buddies",
-                    subtitle: "Play pickup basketball, sign up for a weekend BOSS hike, and unwind completely.",
-                    outcomeNarrative: "You drain a couple jump shots, grab dinner off-post in civilian clothes, and lock in a Saturday kayaking trip with MWR gear rentals. Garrison life feels genuinely balanced and energizing.",
+                    title: "Hit the MWR gym and grab dinner with friends",
+                    subtitle: "Play pickup basketball, check weekend BOSS trips, and fully clock out.",
+                    outcomeNarrative: "You get a good pickup game in, grab dinner off post in civilian clothes, and sign up for a Saturday kayak trip through MWR.",
                     fitnessDelta: 8,
                     camaraderieDelta: 15,
                     careerDelta: 2,
@@ -406,9 +406,9 @@ enum DaySimulatorData {
                 ),
                 DayChoice(
                     id: "c7_college_study",
-                    title: "Complete an online college module funded by Army TA",
-                    subtitle: "Knock out 90 minutes of degree coursework at the quiet base library, then rest early.",
-                    outcomeNarrative: "You finish your week's assignment debt-free in the quiet base library and still get to bed by 21:30 for a full 8 hours of sleep. Step by step, you're building an unstoppable future.",
+                    title: "Finish a college module using Army TA",
+                    subtitle: "Knock out 90 minutes of coursework at the post library and turn in early.",
+                    outcomeNarrative: "You wrap up your week's assignment at the quiet post library at $0 tuition cost and still get to bed by 21:30 for a full night's sleep.",
                     fitnessDelta: 4,
                     camaraderieDelta: 4,
                     careerDelta: 16,
