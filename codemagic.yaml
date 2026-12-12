@@ -13,36 +13,19 @@ workflows:
     scripts:
       - name: Prepare 1024x1024 opaque AppIcon.png
         script: |
-          swift - << 'EOF'
-          import Foundation
-          import CoreGraphics
-          import ImageIO
-          import UniformTypeIdentifiers
-
-          let path = "Assets.xcassets/AppIcon.appiconset/AppIcon.png"
-          let url = URL(fileURLWithPath: path)
-          let size = 1024
-          let cs = CGColorSpaceCreateDeviceRGB()
-          let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0, space: cs, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
-          ctx.setFillColor(red: 0.22, green: 0.30, blue: 0.16, alpha: 1.0)
-          ctx.fill(CGRect(x: 0, y: 0, width: size, height: size))
-
-          if let src = CGImageSourceCreateWithURL(url as CFURL, nil),
-             let existing = CGImageSourceCreateImageAtIndex(src, 0, nil) {
-            ctx.interpolationQuality = .high
-            ctx.draw(existing, in: CGRect(x: 0, y: 0, width: size, height: size))
-          } else {
-            ctx.setFillColor(red: 0.80, green: 0.63, blue: 0.18, alpha: 1.0)
-            ctx.fillEllipse(in: CGRect(x: 212, y: 212, width: 600, height: 600))
-            ctx.setFillColor(red: 0.22, green: 0.30, blue: 0.16, alpha: 1.0)
-            ctx.fillEllipse(in: CGRect(x: 272, y: 272, width: 480, height: 480))
-          }
-
-          let img = ctx.makeImage()!
-          let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil)!
-          CGImageDestinationAddImage(dest, img, nil)
-          CGImageDestinationFinalize(dest)
-          EOF
+          mkdir -p Assets.xcassets/AppIcon.appiconset
+          brew install imagemagick
+          if [ -f Assets.xcassets/AppIcon.appiconset/AppIcon.png ]; then
+            magick Assets.xcassets/AppIcon.appiconset/AppIcon.png \
+              -background "#384D29" -alpha remove -alpha off \
+              -resize "1024x1024!" \
+              Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          else
+            magick -size 1024x1024 xc:"#384D29" \
+              -fill "#CCA02E" -draw "circle 512,512 512,212" \
+              -fill "#384D29" -draw "circle 512,512 512,272" \
+              Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          fi
       - name: Install XcodeGen and generate project
         script: |
           brew install xcodegen
