@@ -18,7 +18,13 @@ jobs:
 
       - name: Prepare AppIcon asset catalog (all required sizes)
         run: |
+          FOUND_ICON=$(find Assets.xcassets -type f -iname "*.png" | head -n 1)
           mkdir -p Assets.xcassets/AppIcon.appiconset
+          SRC="Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+          if [ -n "$FOUND_ICON" ] && [ "$FOUND_ICON" != "$SRC" ]; then
+            cp "$FOUND_ICON" "$SRC"
+          fi
+          rm -rf Assets.xcassets/AppIcon.appiconsent
           cat << 'EOF' > Assets.xcassets/Contents.json
           {
             "info" : {
@@ -28,7 +34,6 @@ jobs:
           }
           EOF
           brew install imagemagick
-          SRC="Assets.xcassets/AppIcon.appiconset/AppIcon.png"
           if [ -f "$SRC" ]; then
             magick "$SRC" -background "#384D29" -alpha remove -alpha off -resize "1024x1024!" "$SRC"
           else
