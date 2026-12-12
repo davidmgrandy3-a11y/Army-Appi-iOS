@@ -5,38 +5,57 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Ensure AppIcon PNG exists
+      - name: Prepare AppIcon asset catalog (all required sizes)
         run: |
-          if [ ! -f Assets.xcassets/AppIcon.appiconset/AppIcon.png ]; then
-          swift - << 'EOF'
-          import Foundation
-          import CoreGraphics
-          import ImageIO
-          import UniformTypeIdentifiers
-
-          let size = 1024
-          let cs = CGColorSpaceCreateDeviceRGB()
-          let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0, space: cs, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
-          ctx.setFillColor(red: 0.22, green: 0.30, blue: 0.16, alpha: 1.0)
-          ctx.fill(CGRect(x: 0, y: 0, width: size, height: size))
-          ctx.setFillColor(red: 0.80, green: 0.63, blue: 0.18, alpha: 1.0)
-          ctx.fillEllipse(in: CGRect(x: 212, y: 212, width: 600, height: 600))
-          ctx.setFillColor(red: 0.22, green: 0.30, blue: 0.16, alpha: 1.0)
-          ctx.fillEllipse(in: CGRect(x: 272, y: 272, width: 480, height: 480))
-          let img = ctx.makeImage()!
-          let url = URL(fileURLWithPath: "Assets.xcassets/AppIcon.appiconset/AppIcon.png")
-          let dest = CGImageDestinationCreateWithURL(url as CFURL, UTType.png.identifier as CFString, 1, nil)!
-          CGImageDestinationAddImage(dest, img, nil)
-          CGImageDestinationFinalize(dest)
+          mkdir -p Assets.xcassets/AppIcon.appiconset
+          cat << 'EOF' > Assets.xcassets/Contents.json
+          {
+            "info" : {
+              "author" : "xcode",
+              "version" : 1
+            }
+          }
           EOF
+          brew install imagemagick
+          SRC="Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+          if [ -f "$SRC" ]; then
+            magick "$SRC" -background "#384D29" -alpha remove -alpha off -resize "1024x1024!" "$SRC"
+          else
+            magick -size 1024x1024 xc:"#384D29" \
+              -fill "#CCA02E" -draw "circle 512,512 512,212" \
+              -fill "#384D29" -draw "circle 512,512 512,272" \
+              "$SRC"
           fi
+          magick "$SRC" -resize "120x120!" Assets.xcassets/AppIcon.appiconset/Icon-120.png
+          magick "$SRC" -resize "180x180!" Assets.xcassets/AppIcon.appiconset/Icon-180.png
+          magick "$SRC" -resize "152x152!" Assets.xcassets/AppIcon.appiconset/Icon-152.png
+          magick "$SRC" -resize "167x167!" Assets.xcassets/AppIcon.appiconset/Icon-167.png
+          cat << 'EOF' > Assets.xcassets/AppIcon.appiconset/Contents.json
+          {
+            "images" : [
+              { "filename" : "Icon-120.png", "idiom" : "iphone", "scale" : "2x", "size" : "60x60" },
+              { "filename" : "Icon-180.png", "idiom" : "iphone", "scale" : "3x", "size" : "60x60" },
+              { "filename" : "Icon-152.png", "idiom" : "ipad", "scale" : "2x", "size" : "76x76" },
+              { "filename" : "Icon-167.png", "idiom" : "ipad", "scale" : "2x", "size" : "83.5x83.5" },
+              { "filename" : "AppIcon.png", "idiom" : "ios-marketing", "scale" : "1x", "size" : "1024x1024" }
+            ],
+            "info" : {
+              "author" : "xcode",
+              "version" : 1
+            }
+          }
+          EOF
 
       - name: Install XcodeGen
         run: brew install xcodegen
