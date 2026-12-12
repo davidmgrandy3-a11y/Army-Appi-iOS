@@ -1,5 +1,17 @@
 import SwiftUI
 
+private let rotatedHeroImages = ["parachute", "halo", "wallclimb", "boots"].shuffled()
+
+private func resolveHeroImageName(for systemImage: String) -> String {
+    switch systemImage {
+    case "shield.fill": return rotatedHeroImages[0]
+    case "safari.fill": return rotatedHeroImages[1]
+    case "building.2.fill": return rotatedHeroImages[2]
+    case "graduationcap.fill": return rotatedHeroImages[3]
+    default: return rotatedHeroImages[0]
+    }
+}
+
 func formatUsd(_ amount: Int) -> String {
     let formatter = NumberFormatter()
     formatter.numberStyle = .currency
@@ -27,41 +39,58 @@ struct HeroBannerView: View {
     let systemImage: String
 
     var body: some View {
-        ZStack(alignment: .topTrailing) {
-            LinearGradient(
-                colors: [ArmyPalette.olive, ArmyPalette.oliveLight],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+        let imageName = resolveHeroImageName(for: systemImage)
 
-            Image(systemName: systemImage)
-                .font(.system(size: 90))
-                .foregroundStyle(.white.opacity(0.08))
-                .padding(12)
-
-            VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    Text(eyebrow.uppercased())
-                        .font(.caption2.bold())
-                        .foregroundStyle(ArmyPalette.gold)
-                    Spacer()
-                    Text(trailingBadge)
-                        .font(.caption2.bold())
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(.white.opacity(0.16))
-                        .foregroundStyle(.white)
-                        .clipShape(Capsule())
-                }
-                Text(title)
-                    .font(.title2.bold())
-                    .foregroundStyle(.white)
-                Text(subtitle)
-                    .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.9))
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(eyebrow.uppercased())
+                    .font(.caption2.bold())
+                    .foregroundStyle(ArmyPalette.gold)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(Color(red: 0.10, green: 0.15, blue: 0.11).opacity(0.82))
+                    .clipShape(Capsule())
+                Spacer()
+                Text(trailingBadge)
+                    .font(.caption2.bold())
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(ArmyPalette.gold)
+                    .foregroundStyle(Color(red: 0.11, green: 0.09, blue: 0.02))
+                    .clipShape(Capsule())
             }
-            .padding(18)
+            Spacer(minLength: 16)
+            Text(title)
+                .font(.title2.bold())
+                .foregroundStyle(.white)
+            Text(subtitle)
+                .font(.subheadline)
+                .foregroundStyle(.white.opacity(0.92))
         }
+        .padding(18)
+        .frame(maxWidth: .infinity, minHeight: 204, alignment: .leading)
+        .background {
+            ZStack {
+                LinearGradient(
+                    colors: [ArmyPalette.olive, ArmyPalette.oliveLight],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                Image(imageName)
+                    .resizable()
+                    .scaledToFill()
+                LinearGradient(
+                    colors: [
+                        Color.black.opacity(0.22),
+                        Color.black.opacity(0.45),
+                        Color(red: 0.06, green: 0.09, blue: 0.07).opacity(0.88)
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            }
+        }
+        .clipped()
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
@@ -438,7 +467,7 @@ private struct BenefitDetailSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 14) {
                     HStack(spacing: 12) {
                         Image(systemName: benefit.iconType.systemImage)
                             .font(.title2)
