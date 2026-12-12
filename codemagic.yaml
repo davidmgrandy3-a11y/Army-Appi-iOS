@@ -11,9 +11,15 @@ workflows:
         bundle_identifier: com.davidmgrandy.serviceguide
       xcode: latest
     scripts:
-      - name: Prepare AppIcon asset catalog (all required sizes)
+      - name: Prepare AppIcon & HeroPhotos asset catalogs
         script: |
+          FOUND_ICON=$(find Assets.xcassets -type f -iname "*.png" | head -n 1)
           mkdir -p Assets.xcassets/AppIcon.appiconset
+          SRC="Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+          if [ -n "$FOUND_ICON" ] && [ "$FOUND_ICON" != "$SRC" ]; then
+            cp "$FOUND_ICON" "$SRC"
+          fi
+          rm -rf Assets.xcassets/AppIcon.appiconsent
           cat << 'EOF' > Assets.xcassets/Contents.json
           {
             "info" : {
@@ -23,7 +29,6 @@ workflows:
           }
           EOF
           brew install imagemagick
-          SRC="Assets.xcassets/AppIcon.appiconset/AppIcon.png"
           if [ -f "$SRC" ]; then
             magick "$SRC" -background "#384D29" -alpha remove -alpha off -resize "1024x1024!" "$SRC"
           else
@@ -51,6 +56,13 @@ workflows:
             }
           }
           EOF
+          for img in parachute halo wallclimb boots; do
+            if [ -f "${img}.jpg" ]; then
+              mkdir -p "Assets.xcassets/${img}.imageset"
+              magick "${img}.jpg" -resize "1600x1600>" "Assets.xcassets/${img}.imageset/${img}.jpg"
+              printf '{"images":[{"filename":"%s.jpg","idiom":"universal","scale":"1x"}],"info":{"author":"xcode","version":1}}\n' "$img" > "Assets.xcassets/${img}.imageset/Contents.json"
+            fi
+          done
       - name: Install XcodeGen and generate project
         script: |
           brew install xcodegen
