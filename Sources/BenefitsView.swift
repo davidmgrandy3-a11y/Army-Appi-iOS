@@ -1,6 +1,14 @@
 import SwiftUI
 
-private let rotatedHeroImages = ["parachute", "halo", "wallclimb", "boots"].shuffled()
+private let rotatedHeroImages = [
+    "parachute",
+    "halo",
+    "wallclimb",
+    "boots",
+    "aast_lift",
+    "army_navy_game",
+    "golden_knights"
+].shuffled()
 
 private func resolveHeroImageName(for systemImage: String) -> String {
     switch systemImage {
