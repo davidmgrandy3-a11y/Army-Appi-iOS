@@ -1,5 +1,17 @@
 import SwiftUI
 
+private let rotatedHeroImages = ["parachute", "halo", "wallclimb", "boots"].shuffled()
+
+private func resolveHeroImageName(for systemImage: String) -> String {
+    switch systemImage {
+    case "shield.fill": return rotatedHeroImages[0]
+    case "safari.fill": return rotatedHeroImages[1]
+    case "building.2.fill": return rotatedHeroImages[2]
+    case "graduationcap.fill": return rotatedHeroImages[3]
+    default: return rotatedHeroImages[0]
+    }
+}
+
 func formatUsd(_ amount: Int) -> String {
     let formatter = NumberFormatter()
     formatter.numberStyle = .currency
@@ -27,41 +39,58 @@ struct HeroBannerView: View {
     let systemImage: String
 
     var body: some View {
-        ZStack(alignment: .topTrailing) {
-            LinearGradient(
-                colors: [ArmyPalette.olive, ArmyPalette.oliveLight],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+        let imageName = resolveHeroImageName(for: systemImage)
 
-            Image(systemName: systemImage)
-                .font(.system(size: 90))
-                .foregroundStyle(.white.opacity(0.08))
-                .padding(12)
-
-            VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    Text(eyebrow.uppercased())
-                        .font(.caption2.bold())
-                        .foregroundStyle(ArmyPalette.gold)
-                    Spacer()
-                    Text(trailingBadge)
-                        .font(.caption2.bold())
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(.white.opacity(0.16))
-                        .foregroundStyle(.white)
-                        .clipShape(Capsule())
-                }
-                Text(title)
-                    .font(.title2.bold())
-                    .foregroundStyle(.white)
-                Text(subtitle)
-                    .font(.subheadline)
-                    .foregroundStyle(.white.opacity(0.9))
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(eyebrow.uppercased())
+                    .font(.caption2.bold())
+                    .foregroundStyle(ArmyPalette.gold)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(Color(red: 0.10, green: 0.15, blue: 0.11).opacity(0.82))
+                    .clipShape(Capsule())
+                Spacer()
+                Text(trailingBadge)
+                    .font(.caption2.bold())
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 5)
+                    .background(ArmyPalette.gold)
+                    .foregroundStyle(Color(red: 0.11, green: 0.09, blue: 0.02))
+                    .clipShape(Capsule())
             }
-            .padding(18)
+            Spacer(minLength: 16)
+            Text(title)
+                .font(.title2.bold())
+                .foregroundStyle(.white)
+            Text(subtitle)
+                .font(.subheadline)
+                .foregroundStyle(.white.opacity(0.92))
         }
+        .padding(18)
+        .frame(maxWidth: .infinity, minHeight: 204, alignment: .leading)
+        .background {
+            ZStack {
+                LinearGradient(
+                    colors: [ArmyPalette.olive, ArmyPalette.oliveLight],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                Image(imageName)
+                    .resizable()
+                    .scaledToFill()
+                LinearGradient(
+                    colors: [
+                        Color.black.opacity(0.22),
+                        Color.black.opacity(0.45),
+                        Color(red: 0.06, green: 0.09, blue: 0.07).opacity(0.88)
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            }
+        }
+        .clipped()
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
@@ -112,30 +141,28 @@ struct BenefitsView: View {
     let onOpenCredits: () -> Void
     let onOpenAbout: () -> Void
 
-    @State private var showCivilianCompare = false
-
     var body: some View {
         NavigationStack {
             ScrollView {
                 LazyVStack(spacing: 16) {
                     HeroBannerView(
-                        eyebrow: "U.S. Army Guide",
-                        trailingBadge: "10 BENEFITS",
-                        title: "Pay & Benefits",
-                        subtitle: "Base pay, housing allowances, TRICARE healthcare, GI Bill education, and retirement.",
+                        eyebrow: "U.S. Army Field Guide",
+                        trailingBadge: "10 CORE BENEFITS",
+                        title: "Total Benefits & Pay",
+                        subtitle: "Explore base pay, tax-free housing, $0 healthcare, GI Bill college funding, and retirement.",
                         systemImage: "shield.fill"
                     )
 
                     Button(action: onLaunchDaySimulator) {
                         HStack(spacing: 12) {
                             VStack(alignment: .leading, spacing: 3) {
-                                Text("DAILY SCHEDULE")
+                                Text("INTERACTIVE SIMULATION")
                                     .font(.caption2.bold())
                                     .foregroundStyle(ArmyPalette.gold)
-                                Text("Walk Through a Day on Post")
+                                Text("Experience a Typical Day on Base")
                                     .font(.headline)
                                     .foregroundStyle(.white)
-                                Text("See 06:00 PT, the DFAC, motor pool tasks, and off-duty life hour by hour.")
+                                Text("Walk 06:00 PT, DFAC chow hall & unit tasks with Purpose & Benefit pop-ups.")
                                     .font(.caption)
                                     .foregroundStyle(.white.opacity(0.88))
                                     .multilineTextAlignment(.leading)
@@ -151,14 +178,11 @@ struct BenefitsView: View {
                     }
                     .buttonStyle(.plain)
 
-                    CompensationEstimatorCard(
-                        viewModel: viewModel,
-                        onOpenCivilianCompare: { showCivilianCompare = true }
-                    )
+                    CompensationEstimatorCard(viewModel: viewModel)
 
                     SectionHeaderView(
-                        eyebrow: "Benefits Directory",
-                        title: "All Benefits",
+                        eyebrow: "Benefit Explorer",
+                        title: "Complete Benefits Directory",
                         trailingText: "\(viewModel.filteredBenefits.count) items"
                     )
 
@@ -192,7 +216,7 @@ struct BenefitsView: View {
                                 .foregroundStyle(.secondary)
                             Text("No Saved Benefits Yet")
                                 .font(.headline)
-                            Text("Tap the bookmark icon on any benefit to save it to your list.")
+                            Text("Tap the bookmark icon on any Army benefit to build your personal comparison checklist.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                                 .multilineTextAlignment(.center)
@@ -240,19 +264,12 @@ struct BenefitsView: View {
                     onClose: { viewModel.closeBenefitDetail() }
                 )
             }
-            .sheet(isPresented: $showCivilianCompare) {
-                CivilianComparisonView(
-                    viewModel: viewModel,
-                    onClose: { showCivilianCompare = false }
-                )
-            }
         }
     }
 }
 
 private struct CompensationEstimatorCard: View {
     @ObservedObject var viewModel: ServiceGuideViewModel
-    let onOpenCivilianCompare: () -> Void
 
     var body: some View {
         let breakdown = viewModel.compensationBreakdown
@@ -262,7 +279,7 @@ private struct CompensationEstimatorCard: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("PAY & ALLOWANCE ESTIMATOR")
+                    Text("TOTAL COMPENSATION ESTIMATOR")
                         .font(.caption2.bold())
                         .foregroundStyle(.secondary)
                     Text("\(grade.code) · \(grade.title)")
@@ -273,7 +290,7 @@ private struct CompensationEstimatorCard: View {
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text("EST. CIVILIAN EQUIV.")
+                    Text("CIVILIAN EQUIV.")
                         .font(.caption2.bold())
                     Text("\(formatUsd(breakdown.estimatedAnnualCivilianEquivalent))/yr")
                         .font(.headline.bold())
@@ -336,7 +353,7 @@ private struct CompensationEstimatorCard: View {
 
             let segments: [(String, Int, Color)] = [
                 ("Taxable Base Pay", breakdown.monthlyBasePay, ArmyPalette.basePay),
-                (breakdown.isBarracksHousing ? "On-Base Barracks Value ($0 Rent)" : "Tax-Free Housing (BAH Estimate)", breakdown.monthlyHousingValue, ArmyPalette.housing),
+                (breakdown.isBarracksHousing ? "On-Base Barracks Value (Zero Rent)" : "Tax-Free Housing (BAH Estimate)", breakdown.monthlyHousingValue, ArmyPalette.housing),
                 (breakdown.isBarracksHousing ? "DFAC Meals / BAS Value" : "Tax-Free Food Allowance (BAS)", breakdown.monthlyFoodValue, ArmyPalette.food),
                 ("TRICARE Medical & Dental Value", breakdown.monthlyHealthcareValue, ArmyPalette.healthcare),
                 ("5% TSP Match + Tuition Assistance", breakdown.monthlyRetirementEducationValue, ArmyPalette.retirementEdu)
@@ -376,21 +393,9 @@ private struct CompensationEstimatorCard: View {
                 }
             }
 
-            Text("Rough estimate combining base pay, average U.S. BAH, and estimated medical/education value. Actual BAH varies by ZIP code.")
+            Text("Illustrative educational estimate combining monthly pay, average CONUS BAH, and imputed value of $0-deductible healthcare & education perks.")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
-
-            Button(action: onOpenCivilianCompare) {
-                HStack {
-                    Text("Compare Side-by-Side (E-1 to E-8)")
-                        .font(.subheadline.weight(.semibold))
-                    Image(systemName: "chevron.right")
-                        .font(.caption.bold())
-                }
-                .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-            .tint(ArmyPalette.oliveLight)
         }
         .padding(16)
         .background(Color(.secondarySystemBackground))
@@ -483,7 +488,7 @@ private struct BenefitDetailSheet: View {
                     }
 
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("HOW THIS ADDS UP · \(benefit.headlineMetric.uppercased())")
+                        Text("REAL-WORLD IMPACT · \(benefit.headlineMetric.uppercased())")
                             .font(.caption2.bold())
                         Text(benefit.realWorldValue)
                             .font(.subheadline)
@@ -513,7 +518,7 @@ private struct BenefitDetailSheet: View {
                         Image(systemName: "lightbulb.fill")
                             .foregroundStyle(ArmyPalette.gold)
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("NOTE").font(.caption2.bold())
+                            Text("INSIDER PRO TIP").font(.caption2.bold())
                             Text(benefit.proTip).font(.subheadline)
                         }
                     }
