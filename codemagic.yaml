@@ -82,3 +82,119 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
+  ipad-screenshots:
+    name: Capture iPad Screenshots
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Prepare AppIcon & HeroPhotos asset catalogs
+        script: |
+          FOUND_ICON=$(find Assets.xcassets -type f -iname "*.png" | head -n 1)
+          mkdir -p Assets.xcassets/AppIcon.appiconset
+          SRC="Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+          if [ -n "$FOUND_ICON" ] && [ "$FOUND_ICON" != "$SRC" ]; then
+            cp "$FOUND_ICON" "$SRC"
+          fi
+          rm -rf Assets.xcassets/AppIcon.appiconsent
+          cat << 'EOF' > Assets.xcassets/Contents.json
+          {
+            "info" : {
+              "author" : "xcode",
+              "version" : 1
+            }
+          }
+          EOF
+          brew install imagemagick xcodegen
+          if [ -f "$SRC" ]; then
+            magick "$SRC" -background "#384D29" -alpha remove -alpha off -resize "1024x1024!" "$SRC"
+          else
+            magick -size 1024x1024 xc:"#384D29" \
+              -fill "#CCA02E" -draw "circle 512,512 512,212" \
+              -fill "#384D29" -draw "circle 512,512 512,272" \
+              "$SRC"
+          fi
+          magick "$SRC" -resize "120x120!" Assets.xcassets/AppIcon.appiconset/Icon-120.png
+          magick "$SRC" -resize "180x180!" Assets.xcassets/AppIcon.appiconset/Icon-180.png
+          magick "$SRC" -resize "152x152!" Assets.xcassets/AppIcon.appiconset/Icon-152.png
+          magick "$SRC" -resize "167x167!" Assets.xcassets/AppIcon.appiconset/Icon-167.png
+          cat << 'EOF' > Assets.xcassets/AppIcon.appiconset/Contents.json
+          {
+            "images" : [
+              { "filename" : "Icon-120.png", "idiom" : "iphone", "scale" : "2x", "size" : "60x60" },
+              { "filename" : "Icon-180.png", "idiom" : "iphone", "scale" : "3x", "size" : "60x60" },
+              { "filename" : "Icon-152.png", "idiom" : "ipad", "scale" : "2x", "size" : "76x76" },
+              { "filename" : "Icon-167.png", "idiom" : "ipad", "scale" : "2x", "size" : "83.5x83.5" },
+              { "filename" : "AppIcon.png", "idiom" : "ios-marketing", "scale" : "1x", "size" : "1024x1024" }
+            ],
+            "info" : {
+              "author" : "xcode",
+              "version" : 1
+            }
+          }
+          EOF
+          for img in parachute halo wallclimb boots aast_lift army_navy_game golden_knights; do
+            if [ -f "${img}.jpg" ]; then
+              mkdir -p "Assets.xcassets/${img}.imageset"
+              magick "${img}.jpg" -resize "1600x1600>" "Assets.xcassets/${img}.imageset/${img}.jpg"
+              printf '{"images":[{"filename":"%s.jpg","idiom":"universal","scale":"1x"}],"info":{"author":"xcode","version":1}}\n' "$img" > "Assets.xcassets/${img}.imageset/Contents.json"
+            fi
+          done
+          xcodegen generate
+      - name: Boot 13-inch iPad Simulator & Capture 5 Screenshots
+        script: |
+          UDID=$(xcrun simctl list devices available | grep -E "iPad Pro 13-inch|iPad Air 13-inch|iPad Pro \(12\.9-inch\)" | head -n 1 | grep -oE "[A-F0-9-]{36}")
+          if [ -z "$UDID" ]; then
+            UDID=$(xcrun simctl list devices available | grep -i "iPad" | head -n 1 | grep -oE "[A-F0-9-]{36}")
+          fi
+          echo "Using Simulator UDID: $UDID"
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcodebuild \
+            -project ArmyApp.xcodeproj \
+            -scheme ArmyApp \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination "id=$UDID" \
+            -derivedDataPath build/sim \
+            ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+          APP_PATH=$(find build/sim/Build/Products -name "*.app" | head -n 1)
+          xcrun simctl install "$UDID" "$APP_PATH"
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 || true
+          mkdir -p ipad_screenshots
+          BUNDLE_ID="com.davidmgrandy.serviceguide"
+
+          xcrun simctl launch "$UDID" "$BUNDLE_ID"
+          sleep 4
+          xcrun simctl io "$UDID" screenshot ipad_screenshots/1_benefits.png
+          xcrun simctl terminate "$UDID" "$BUNDLE_ID" || true
+
+          xcrun simctl launch "$UDID" "$BUNDLE_ID" -tab1
+          sleep 3
+          xcrun simctl io "$UDID" screenshot ipad_screenshots/2_day_sim.png
+          xcrun simctl terminate "$UDID" "$BUNDLE_ID" || true
+
+          xcrun simctl launch "$UDID" "$BUNDLE_ID" -tab2
+          sleep 3
+          xcrun simctl io "$UDID" screenshot ipad_screenshots/3_base_life.png
+          xcrun simctl terminate "$UDID" "$BUNDLE_ID" || true
+
+          xcrun simctl launch "$UDID" "$BUNDLE_ID" -tab3
+          sleep 3
+          xcrun simctl io "$UDID" screenshot ipad_screenshots/4_after_service.png
+          xcrun simctl terminate "$UDID" "$BUNDLE_ID" || true
+
+          xcrun simctl launch "$UDID" "$BUNDLE_ID" -credits
+          sleep 5
+          xcrun simctl io "$UDID" screenshot ipad_screenshots/5_credits.png
+          xcrun simctl terminate "$UDID" "$BUNDLE_ID" || true
+
+          for f in ipad_screenshots/*.png; do
+            magick "$f" -alpha remove -alpha off -resize "2064x2752!" "$f"
+          done
+    artifacts:
+      - ipad_screenshots/*.png
