@@ -56,7 +56,7 @@ workflows:
             }
           }
           EOF
-          for img in parachute halo wallclimb boots; do
+          for img in parachute halo wallclimb boots aast_lift army_navy_game golden_knights; do
             if [ -f "${img}.jpg" ]; then
               mkdir -p "Assets.xcassets/${img}.imageset"
               magick "${img}.jpg" -resize "1600x1600>" "Assets.xcassets/${img}.imageset/${img}.jpg"
